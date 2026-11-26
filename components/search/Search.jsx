@@ -11,6 +11,7 @@ class Search extends Component {
     this.state = {
       word: this.props.word?.trim() || this.props.sanitisedInput?.trim() || '',
       type: this.props.type || '',
+      repeats: false,
     }
   }
   handleSubmit = this.handleSubmit.bind(this)
@@ -23,6 +24,13 @@ class Search extends Component {
 
   handleType = (e) => {
     this.setState({ type: e.target.value })
+  }
+
+  // When a checkbox is toggled, this updates state.
+  handleCheckboxChange = (e) => {
+    let newState = {}
+    newState[e.target.name] = e.target.checked // eg, state.repeats = true
+    this.setState(newState)
   }
 
   // Initial value of sanitisedInput is "". Let’s put something useful there.
@@ -110,6 +118,19 @@ class Search extends Component {
               </select>
             </div>
           )}
+
+          {this.props.type === 'subwords' ? 
+            <div hidden>
+              <input
+                type="checkbox"
+                name="repeats"
+                onChange={this.handleCheckboxChange}
+                checked={this.state.repeats}
+                id="repeats-input"
+              />
+              <label htmlFor="repeats-input">Allow repeats?</label>
+            </div>
+           : null}
 
           {/* The button to load the new page. */}
           <button className={styles.searchButton} type="submit">

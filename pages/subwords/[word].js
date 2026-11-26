@@ -82,15 +82,19 @@ const Subwords = ({ input, subwords, randomCountdownQuestionExample }) => {
 
 export default Subwords
 
-export async function getServerSideProps({ params, res }) {
+export async function getServerSideProps({ params, res, query }) {
   let input = params.word || ''
+  let allowRepeats = false
   //// If special characters are input, we can get percent-encoding problems.
   //// Let’s correct for that.
   if (input.search('%') > -1) {
     input = decodeURIComponent(input)
   }
+  if (query?.repeats === 'true') {
+    allowRepeats = true
+  }
 
-  const subwordsObject = await getSubwords(input)
+  const subwordsObject = await getSubwords(input, allowRepeats)
   const subwords = subwordsObject.subwords
   const randomCountdownQuestionExample = randomCountdownQuestionWeighted()
 
